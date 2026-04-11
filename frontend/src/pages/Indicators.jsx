@@ -42,7 +42,7 @@ export default function Indicators({ ws }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 24 }}>
-        <h1 style={{ color: '#e0e0e0', fontSize: '1.5rem' }}>Indicators</h1>
+        <h1 style={{ color: '#111827', fontSize: '1.5rem' }}>Indicators</h1>
         <div style={{ display: 'flex', gap: 8 }}>
           {SYMBOLS.map((s) => (
             <button
@@ -52,11 +52,12 @@ export default function Indicators({ ws }) {
                 padding: '6px 16px',
                 borderRadius: 6,
                 border: 'none',
-                background: symbol === s ? '#e94560' : '#16213e',
+                background: symbol === s ? '#e94560' : '#ffffff',
                 color: symbol === s ? '#fff' : '#9ba8c5',
                 fontWeight: symbol === s ? 600 : 400,
                 cursor: 'pointer',
                 fontSize: '0.8rem',
+                border: symbol === s ? 'none' : '1px solid #d1d5db',
               }}
             >
               {s}
@@ -68,16 +69,16 @@ export default function Indicators({ ws }) {
       {/* SMA stats */}
       <div style={{ display: 'flex', gap: 16, marginBottom: 24 }}>
         {[
-          { label: 'PRICE', value: latest?.price?.toFixed(2), color: '#e0e0e0' },
+          { label: 'PRICE', value: latest?.price?.toFixed(2), color: '#111827' },
           { label: `SMA(${FAST})`, value: latest?.fastSMA?.toFixed(2) ?? '—', color: '#e94560' },
           { label: `SMA(${SLOW})`, value: latest?.slowSMA?.toFixed(2) ?? '—', color: '#0096ff' },
-          { label: 'DATA POINTS', value: chartData.length, color: '#9ba8c5' },
+          { label: 'DATA POINTS', value: chartData.length, color: '#4b5563' },
         ].map(({ label, value, color }) => (
           <div
             key={label}
-            style={{ background: '#16213e', borderRadius: 8, padding: '14px 20px', border: '1px solid #0f3460', minWidth: 110 }}
+            style={{ background: '#ffffff', borderRadius: 8, padding: '14px 20px', border: '1px solid #e5e7eb', minWidth: 110 }}
           >
-            <div style={{ color: '#6b7eb8', fontSize: '0.7rem', letterSpacing: '0.06em', marginBottom: 4 }}>{label}</div>
+            <div style={{ color: '#6b7280', fontSize: '0.7rem', letterSpacing: '0.06em', marginBottom: 4 }}>{label}</div>
             <div style={{ color, fontSize: '1.25rem', fontWeight: 700 }}>
               {value != null ? `${value}` : '—'}
             </div>
@@ -86,35 +87,35 @@ export default function Indicators({ ws }) {
       </div>
 
       {/* Chart */}
-      <div style={{ background: '#16213e', borderRadius: 10, padding: '20px 12px', border: '1px solid #0f3460' }}>
+      <div style={{ background: '#ffffff', borderRadius: 10, padding: '20px 12px', border: '1px solid #e5e7eb' }}>
         {chartData.length < 2 ? (
-          <div style={{ textAlign: 'center', color: '#6b7eb8', padding: 40 }}>
+          <div style={{ textAlign: 'center', color: '#6b7280', padding: 40 }}>
             Waiting for data... ({chartData.length} ticks received)
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={380}>
             <LineChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#0f3460" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis
                 dataKey="time"
-                tick={{ fill: '#6b7eb8', fontSize: 11 }}
+                tick={{ fill: '#6b7280', fontSize: 11 }}
                 interval="preserveStartEnd"
               />
               <YAxis
                 domain={['auto', 'auto']}
-                tick={{ fill: '#6b7eb8', fontSize: 11 }}
+                tick={{ fill: '#6b7280', fontSize: 11 }}
                 tickFormatter={(v) => v.toFixed(0)}
               />
               <Tooltip
-                contentStyle={{ background: '#16213e', border: '1px solid #0f3460', borderRadius: 6, color: '#e0e0e0' }}
-                labelStyle={{ color: '#9ba8c5' }}
+                contentStyle={{ background: '#ffffff', border: '1px solid #d1d5db', borderRadius: 6, color: '#111827' }}
+                labelStyle={{ color: '#4b5563' }}
                 formatter={(val) => val?.toFixed(2) ?? '—'}
               />
-              <Legend wrapperStyle={{ color: '#9ba8c5', fontSize: '0.8rem' }} />
+              <Legend wrapperStyle={{ color: '#4b5563', fontSize: '0.8rem' }} />
               <Line
                 type="monotone"
                 dataKey="price"
-                stroke="#e0e0e0"
+                stroke="#111827"
                 dot={false}
                 strokeWidth={1.5}
                 name="Price"

@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import { api } from '../api/client'
 
 const card = {
-  background: '#16213e',
+  background: '#ffffff',
   borderRadius: '10px',
   padding: '28px 32px',
-  border: '1px solid #0f3460',
+  border: '1px solid #e5e7eb',
   maxWidth: '540px',
 }
 
@@ -13,16 +13,16 @@ const inputStyle = {
   width: '100%',
   padding: '10px 14px',
   borderRadius: '6px',
-  border: '1px solid #0f3460',
-  background: '#0d0d1a',
-  color: '#e0e0e0',
+  border: '1px solid #d1d5db',
+  background: '#ffffff',
+  color: '#111827',
   fontSize: '0.875rem',
   marginTop: 6,
 }
 
 const labelStyle = {
   display: 'block',
-  color: '#9ba8c5',
+  color: '#4b5563',
   fontSize: '0.8rem',
   marginBottom: 4,
 }
@@ -101,7 +101,7 @@ export default function StrategyConfig() {
 
   return (
     <div>
-      <h1 style={{ color: '#e0e0e0', fontSize: '1.5rem', marginBottom: 24 }}>Strategy Config</h1>
+      <h1 style={{ color: '#111827', fontSize: '1.5rem', marginBottom: 24 }}>Strategy Config</h1>
       <div style={card}>
         {/* Status banner */}
         {status && (
@@ -120,7 +120,7 @@ export default function StrategyConfig() {
           >
             <span>{status.running ? '● RUNNING' : '○ STOPPED'}</span>
             {status.running && (
-              <span style={{ color: '#9ba8c5' }}>
+              <span style={{ color: '#6b7280' }}>
                 — {status.symbol} | Fast SMA: {status.fast_sma?.toFixed(2) ?? '—'} | Slow SMA: {status.slow_sma?.toFixed(2) ?? '—'}
               </span>
             )}
@@ -176,7 +176,7 @@ export default function StrategyConfig() {
             <button
               type="submit"
               disabled={!!loading}
-              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#0f3460', color: '#e0e0e0', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '10px 22px', borderRadius: 6, border: '1px solid #d1d5db', background: '#ffffff', color: '#111827', fontWeight: 600, cursor: 'pointer' }}
             >
               {loading === 'save' ? 'Saving...' : 'Save Config'}
             </button>

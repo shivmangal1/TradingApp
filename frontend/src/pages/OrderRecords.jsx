@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import { api } from '../api/client'
 
 const card = {
-  background: '#16213e',
+  background: '#ffffff',
   borderRadius: '10px',
   padding: '24px 28px',
-  border: '1px solid #0f3460',
+  border: '1px solid #e5e7eb',
 }
 
 const badge = (status) => ({
@@ -67,10 +67,10 @@ export default function OrderRecords({ ws }) {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <h1 style={{ color: '#e0e0e0', fontSize: '1.5rem' }}>Order Records</h1>
+        <h1 style={{ color: '#111827', fontSize: '1.5rem' }}>Order Records</h1>
         <button
           onClick={loadHistory}
-          style={{ padding: '7px 16px', borderRadius: 6, border: '1px solid #0f3460', background: 'transparent', color: '#9ba8c5', cursor: 'pointer', fontSize: '0.8rem' }}
+          style={{ padding: '7px 16px', borderRadius: 6, border: '1px solid #d1d5db', background: 'transparent', color: '#4b5563', cursor: 'pointer', fontSize: '0.8rem' }}
         >
           Refresh
         </button>
@@ -84,8 +84,8 @@ export default function OrderRecords({ ws }) {
           { label: 'BUY ORDERS', value: stats.buy, color: '#00c864' },
           { label: 'SELL ORDERS', value: stats.sell, color: '#e94560' },
         ].map(({ label, value, color }) => (
-          <div key={label} style={{ background: '#16213e', borderRadius: 8, padding: '14px 18px', border: '1px solid #0f3460' }}>
-            <div style={{ color: '#6b7eb8', fontSize: '0.7rem', letterSpacing: '0.06em', marginBottom: 4 }}>{label}</div>
+          <div key={label} style={{ background: '#ffffff', borderRadius: 8, padding: '14px 18px', border: '1px solid #e5e7eb' }}>
+            <div style={{ color: '#6b7280', fontSize: '0.7rem', letterSpacing: '0.06em', marginBottom: 4 }}>{label}</div>
             <div style={{ color, fontSize: '1.6rem', fontWeight: 700 }}>{value}</div>
           </div>
         ))}
@@ -94,9 +94,9 @@ export default function OrderRecords({ ws }) {
       {/* Records table */}
       <div style={card}>
         {loading ? (
-          <p style={{ color: '#6b7eb8' }}>Loading...</p>
+          <p style={{ color: '#6b7280' }}>Loading...</p>
         ) : records.length === 0 ? (
-          <p style={{ color: '#6b7eb8', fontSize: '0.875rem' }}>No order records yet. Place an order or start a strategy.</p>
+          <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>No order records yet. Place an order or start a strategy.</p>
         ) : (
           <table>
             <thead>
@@ -116,14 +116,14 @@ export default function OrderRecords({ ws }) {
               {records.map((o) => (
                 <tr key={o.id}>
                   <td>#{o.id}</td>
-                  <td style={{ color: '#e0e0e0', fontWeight: 500 }}>{o.symbol}</td>
+                  <td style={{ color: '#111827', fontWeight: 500 }}>{o.symbol}</td>
                   <td><span style={typeBadge(o.order_type)}>{o.order_type}</span></td>
                   <td>{o.quantity}</td>
                   <td>{o.price ? `₹${o.price.toFixed(2)}` : '—'}</td>
-                  <td style={{ color: '#e0e0e0' }}>{o.fill_price ? `₹${o.fill_price.toFixed(2)}` : '—'}</td>
+                  <td style={{ color: '#111827' }}>{o.fill_price ? `₹${o.fill_price.toFixed(2)}` : '—'}</td>
                   <td><span style={badge(o.status)}>{o.status}</span></td>
-                  <td style={{ color: '#6b7eb8' }}>{o.strategy ?? 'Manual'}</td>
-                  <td style={{ color: '#6b7eb8', fontSize: '0.8rem' }}>{new Date(o.created_at).toLocaleString()}</td>
+                  <td style={{ color: '#6b7280' }}>{o.strategy ?? 'Manual'}</td>
+                  <td style={{ color: '#6b7280', fontSize: '0.8rem' }}>{new Date(o.created_at).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>

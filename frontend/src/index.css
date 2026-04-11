@@ -6,8 +6,8 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #0d0d1a;
-  color: #e0e0e0;
+  background-color: #ffffff;
+  color: #1f2937;
   height: 100vh;
   overflow: hidden;
 }
@@ -22,11 +22,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a2e;
+  background: #f3f4f6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0f3460;
+  background: #d1d5db;
   border-radius: 3px;
 }
 
@@ -46,7 +46,7 @@ table {
 th, td {
   padding: 10px 14px;
   text-align: left;
-  border-bottom: 1px solid #1a1a2e;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 th {
@@ -58,9 +58,9 @@ th {
 
 td {
   font-size: 0.875rem;
-  color: #c0c0d0;
+  color: #4b5563;
 }
 
 tr:hover td {
-  background: #16213e;
+  background: #f9fafb;
 }

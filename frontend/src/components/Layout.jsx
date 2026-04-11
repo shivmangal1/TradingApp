@@ -7,13 +7,13 @@ const styles = {
     height: '100vh',
     width: '100vw',
     overflow: 'hidden',
-    background: '#0d0d1a',
+    background: '#ffffff',
   },
   main: {
     flex: 1,
     overflowY: 'auto',
     padding: '28px 32px',
-    background: '#0d0d1a',
+    background: '#ffffff',
   },
 }
 

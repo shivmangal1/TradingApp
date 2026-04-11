@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom'
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: '📊' },
-  { to: '/broker', label: 'Broker Config', icon: '🔌' },
+  { to: '/broker', label: 'Broker', icon: '🔌' },
   { to: '/strategy', label: 'Strategy', icon: '⚙️' },
   { to: '/indicators', label: 'Indicators', icon: '📈' },
   { to: '/orders', label: 'Orders', icon: '📋' },
@@ -13,16 +13,16 @@ const styles = {
   sidebar: {
     width: '220px',
     minWidth: '220px',
-    background: '#16213e',
+    background: '#ffffff',
     display: 'flex',
     flexDirection: 'column',
-    borderRight: '1px solid #0f3460',
+    borderRight: '1px solid #e5e7eb',
     height: '100vh',
     overflowY: 'auto',
   },
   logo: {
     padding: '24px 20px 20px',
-    borderBottom: '1px solid #0f3460',
+    borderBottom: '1px solid #e5e7eb',
   },
   logoText: {
     color: '#e94560',
@@ -31,7 +31,7 @@ const styles = {
     letterSpacing: '0.05em',
   },
   logoSub: {
-    color: '#6b7eb8',
+    color: '#6b7280',
     fontSize: '0.7rem',
     marginTop: 2,
     letterSpacing: '0.08em',
@@ -42,8 +42,8 @@ const styles = {
   },
   footer: {
     padding: '16px 20px',
-    borderTop: '1px solid #0f3460',
-    color: '#6b7eb8',
+    borderTop: '1px solid #e5e7eb',
+    color: '#6b7280',
     fontSize: '0.7rem',
   },
 }
@@ -54,7 +54,7 @@ const linkStyle = (isActive) => ({
   gap: '10px',
   padding: '12px 20px',
   textDecoration: 'none',
-  color: isActive ? '#e94560' : '#9ba8c5',
+  color: isActive ? '#e94560' : '#4b5563',
   background: isActive ? 'rgba(233,69,96,0.08)' : 'transparent',
   borderLeft: isActive ? '3px solid #e94560' : '3px solid transparent',
   fontSize: '0.875rem',

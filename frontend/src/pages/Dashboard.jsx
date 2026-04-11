@@ -1,8 +1,8 @@
 const card = {
-  background: '#16213e',
+  background: '#ffffff',
   borderRadius: '10px',
   padding: '20px 24px',
-  border: '1px solid #0f3460',
+  border: '1px solid #e5e7eb',
 }
 
 const badge = (status) => ({
@@ -33,7 +33,7 @@ export default function Dashboard({ ws }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
-        <h1 style={{ color: '#e0e0e0', fontSize: '1.5rem' }}>Dashboard</h1>
+        <h1 style={{ color: '#111827', fontSize: '1.5rem' }}>Dashboard</h1>
         <span
           style={{
             padding: '3px 12px',
@@ -54,13 +54,13 @@ export default function Dashboard({ ws }) {
           const tick = ticks[sym]
           return (
             <div key={sym} style={card}>
-              <div style={{ color: '#6b7eb8', fontSize: '0.75rem', marginBottom: 6, letterSpacing: '0.06em' }}>
+              <div style={{ color: '#6b7280', fontSize: '0.75rem', marginBottom: 6, letterSpacing: '0.06em' }}>
                 {sym}
               </div>
-              <div style={{ fontSize: '2rem', fontWeight: 700, color: '#e0e0e0' }}>
+              <div style={{ fontSize: '2rem', fontWeight: 700, color: '#111827' }}>
                 {tick ? `₹${tick.price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}` : '—'}
               </div>
-              <div style={{ color: '#6b7eb8', fontSize: '0.75rem', marginTop: 6 }}>
+              <div style={{ color: '#6b7280', fontSize: '0.75rem', marginTop: 6 }}>
                 {tick ? new Date(tick.timestamp).toLocaleTimeString() : 'Waiting for data...'}
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function Dashboard({ ws }) {
           RECENT ORDER UPDATES
         </h2>
         {ws.orderUpdates.length === 0 ? (
-          <p style={{ color: '#6b7eb8', fontSize: '0.875rem' }}>No orders yet. Start a strategy or place a manual order.</p>
+          <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>No orders yet. Start a strategy or place a manual order.</p>
         ) : (
           <table>
             <thead>
@@ -92,7 +92,7 @@ export default function Dashboard({ ws }) {
               {ws.orderUpdates.slice(0, 10).map((o) => (
                 <tr key={o.id}>
                   <td>#{o.id}</td>
-                  <td style={{ color: '#e0e0e0', fontWeight: 500 }}>{o.symbol}</td>
+                  <td style={{ color: '#111827', fontWeight: 500 }}>{o.symbol}</td>
                   <td style={{ color: o.order_type === 'BUY' ? '#00c864' : '#e94560' }}>{o.order_type}</td>
                   <td>{o.quantity}</td>
                   <td>₹{o.fill_price?.toFixed(2) ?? '—'}</td>

@@ -2,26 +2,26 @@ import { useState, useEffect } from 'react'
 import { api } from '../api/client'
 
 const card = {
-  background: '#16213e',
+  background: '#ffffff',
   borderRadius: '10px',
   padding: '24px 28px',
-  border: '1px solid #0f3460',
+  border: '1px solid #e5e7eb',
 }
 
 const inputStyle = {
   width: '100%',
   padding: '9px 13px',
   borderRadius: '6px',
-  border: '1px solid #0f3460',
-  background: '#0d0d1a',
-  color: '#e0e0e0',
+  border: '1px solid #d1d5db',
+  background: '#ffffff',
+  color: '#111827',
   fontSize: '0.875rem',
   marginTop: 5,
 }
 
 const labelStyle = {
   display: 'block',
-  color: '#9ba8c5',
+  color: '#4b5563',
   fontSize: '0.78rem',
   letterSpacing: '0.04em',
 }
@@ -82,7 +82,7 @@ export default function Orders({ ws }) {
 
   return (
     <div>
-      <h1 style={{ color: '#e0e0e0', fontSize: '1.5rem', marginBottom: 24 }}>Orders</h1>
+      <h1 style={{ color: '#111827', fontSize: '1.5rem', marginBottom: 24 }}>Orders</h1>
 
       {/* Place order form */}
       <div style={{ ...card, maxWidth: 500, marginBottom: 28 }}>
@@ -145,12 +145,12 @@ export default function Orders({ ws }) {
       <div style={card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <h2 style={{ color: '#e94560', fontSize: '0.85rem', letterSpacing: '0.06em' }}>OPEN ORDERS</h2>
-          <button onClick={loadOrders} style={{ padding: '5px 14px', borderRadius: 5, border: '1px solid #0f3460', background: 'transparent', color: '#9ba8c5', cursor: 'pointer', fontSize: '0.78rem' }}>
+          <button onClick={loadOrders} style={{ padding: '5px 14px', borderRadius: 5, border: '1px solid #d1d5db', background: 'transparent', color: '#4b5563', cursor: 'pointer', fontSize: '0.78rem' }}>
             Refresh
           </button>
         </div>
         {orders.length === 0 ? (
-          <p style={{ color: '#6b7eb8', fontSize: '0.875rem' }}>No orders yet.</p>
+          <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>No orders yet.</p>
         ) : (
           <table>
             <thead>
@@ -168,12 +168,12 @@ export default function Orders({ ws }) {
               {orders.map((o) => (
                 <tr key={o.id}>
                   <td>#{o.id}</td>
-                  <td style={{ color: '#e0e0e0', fontWeight: 500 }}>{o.symbol}</td>
+                  <td style={{ color: '#111827', fontWeight: 500 }}>{o.symbol}</td>
                   <td><span style={badge(o.order_type)}>{o.order_type}</span></td>
                   <td>{o.quantity}</td>
                   <td>₹{o.fill_price?.toFixed(2) ?? '—'}</td>
                   <td style={{ color: '#00c864' }}>{o.status}</td>
-                  <td style={{ color: '#6b7eb8' }}>{o.strategy ?? 'Manual'}</td>
+                  <td style={{ color: '#6b7280' }}>{o.strategy ?? 'Manual'}</td>
                 </tr>
               ))}
             </tbody>
