@@ -1,0 +1,199 @@
+import { useState, useEffect } from 'react'
+import { api } from '../api/client'
+
+const card = {
+  background: '#16213e',
+  borderRadius: '10px',
+  padding: '28px 32px',
+  border: '1px solid #0f3460',
+  maxWidth: '540px',
+}
+
+const inputStyle = {
+  width: '100%',
+  padding: '10px 14px',
+  borderRadius: '6px',
+  border: '1px solid #0f3460',
+  background: '#0d0d1a',
+  color: '#e0e0e0',
+  fontSize: '0.875rem',
+  marginTop: 6,
+}
+
+const labelStyle = {
+  display: 'block',
+  color: '#9ba8c5',
+  fontSize: '0.8rem',
+  marginBottom: 4,
+}
+
+export default function StrategyConfig() {
+  const [config, setConfig] = useState({
+    strategy_name: 'SMA Crossover',
+    symbol: 'RELIANCE',
+    fast_window: 5,
+    slow_window: 20,
+    quantity: 1,
+  })
+  const [status, setStatus] = useState(null)
+  const [msg, setMsg] = useState(null)
+  const [loading, setLoading] = useState('')
+
+  useEffect(() => {
+    api.getStrategyConfig().then((cfg) => {
+      if (cfg) setConfig(cfg)
+    }).catch(() => {})
+    refreshStatus()
+  }, [])
+
+  const refreshStatus = () => {
+    api.getStrategyStatus().then(setStatus).catch(() => {})
+  }
+
+  const handleSave = async (e) => {
+    e.preventDefault()
+    setLoading('save')
+    setMsg(null)
+    try {
+      await api.saveStrategyConfig(config)
+      setMsg({ type: 'success', text: 'Strategy config saved!' })
+    } catch (err) {
+      setMsg({ type: 'error', text: err.message })
+    } finally {
+      setLoading('')
+    }
+  }
+
+  const handleStart = async () => {
+    setLoading('start')
+    setMsg(null)
+    try {
+      const res = await api.startStrategy()
+      setMsg({ type: 'success', text: `Strategy ${res.status}` })
+      setTimeout(refreshStatus, 500)
+    } catch (err) {
+      setMsg({ type: 'error', text: err.message })
+    } finally {
+      setLoading('')
+    }
+  }
+
+  const handleStop = async () => {
+    setLoading('stop')
+    setMsg(null)
+    try {
+      const res = await api.stopStrategy()
+      setMsg({ type: 'success', text: `Strategy ${res.status}` })
+      setTimeout(refreshStatus, 500)
+    } catch (err) {
+      setMsg({ type: 'error', text: err.message })
+    } finally {
+      setLoading('')
+    }
+  }
+
+  const set = (key) => (e) => setConfig((c) => ({ ...c, [key]: e.target.value }))
+
+  return (
+    <div>
+      <h1 style={{ color: '#e0e0e0', fontSize: '1.5rem', marginBottom: 24 }}>Strategy Config</h1>
+      <div style={card}>
+        {/* Status banner */}
+        {status && (
+          <div
+            style={{
+              padding: '10px 14px',
+              borderRadius: 6,
+              marginBottom: 20,
+              background: status.running ? 'rgba(0,200,100,0.1)' : 'rgba(255,170,0,0.08)',
+              color: status.running ? '#00c864' : '#ffaa00',
+              fontSize: '0.85rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
+            <span>{status.running ? '● RUNNING' : '○ STOPPED'}</span>
+            {status.running && (
+              <span style={{ color: '#9ba8c5' }}>
+                — {status.symbol} | Fast SMA: {status.fast_sma?.toFixed(2) ?? '—'} | Slow SMA: {status.slow_sma?.toFixed(2) ?? '—'}
+              </span>
+            )}
+          </div>
+        )}
+
+        <form onSubmit={handleSave}>
+          <div style={{ marginBottom: 18 }}>
+            <label style={labelStyle}>STRATEGY</label>
+            <select style={inputStyle} value={config.strategy_name} onChange={set('strategy_name')}>
+              <option value="SMA Crossover">SMA Crossover</option>
+            </select>
+          </div>
+          <div style={{ marginBottom: 18 }}>
+            <label style={labelStyle}>SYMBOL</label>
+            <select style={inputStyle} value={config.symbol} onChange={set('symbol')}>
+              <option value="RELIANCE">RELIANCE</option>
+              <option value="TCS">TCS</option>
+              <option value="INFY">INFY</option>
+            </select>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14, marginBottom: 18 }}>
+            <div>
+              <label style={labelStyle}>FAST WINDOW</label>
+              <input style={inputStyle} type="number" min={1} value={config.fast_window} onChange={set('fast_window')} />
+            </div>
+            <div>
+              <label style={labelStyle}>SLOW WINDOW</label>
+              <input style={inputStyle} type="number" min={2} value={config.slow_window} onChange={set('slow_window')} />
+            </div>
+            <div>
+              <label style={labelStyle}>QUANTITY</label>
+              <input style={inputStyle} type="number" min={1} value={config.quantity} onChange={set('quantity')} />
+            </div>
+          </div>
+
+          {msg && (
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: 6,
+                marginBottom: 16,
+                background: msg.type === 'success' ? 'rgba(0,200,100,0.1)' : 'rgba(233,69,96,0.1)',
+                color: msg.type === 'success' ? '#00c864' : '#e94560',
+                fontSize: '0.85rem',
+              }}
+            >
+              {msg.text}
+            </div>
+          )}
+
+          <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
+            <button
+              type="submit"
+              disabled={!!loading}
+              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#0f3460', color: '#e0e0e0', fontWeight: 600, cursor: 'pointer' }}
+            >
+              {loading === 'save' ? 'Saving...' : 'Save Config'}
+            </button>
+            <button
+              type="button"
+              onClick={handleStart}
+              disabled={!!loading || status?.running}
+              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#00c864', color: '#0d0d1a', fontWeight: 600, cursor: 'pointer', opacity: (loading || status?.running) ? 0.5 : 1 }}
+            >
+              {loading === 'start' ? 'Starting...' : '▶ Start'}
+            </button>
+            <button
+              type="button"
+              onClick={handleStop}
+              disabled={!!loading || !status?.running}
+              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#e94560', color: '#fff', fontWeight: 600, cursor: 'pointer', opacity: (loading || !status?.running) ? 0.5 : 1 }}
+            >
+              {loading === 'stop' ? 'Stopping...' : '■ Stop'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
