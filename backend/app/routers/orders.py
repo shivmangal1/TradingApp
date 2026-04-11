@@ -8,6 +8,7 @@ from ..models import Order, OrderStatus, OrderType
 from ..engine.market_data import get_current_price
 from ..engine.order_manager import get_order_manager
 from ..engine.event_bus import get_event_bus
+from ..broker.factory import get_configured_broker
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
@@ -45,18 +46,30 @@ async def place_order(payload: OrderIn, db: Session = Depends(get_db)):
     if payload.quantity <= 0:
         raise HTTPException(400, "quantity must be positive")
 
-    current_price = get_current_price(payload.symbol)
-    if current_price == 0:
-        raise HTTPException(400, f"Unknown symbol: {payload.symbol}")
+    try:
+        broker_name, broker = await get_configured_broker(db)
+    except NotImplementedError as exc:
+        raise HTTPException(501, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(400, str(exc)) from exc
 
-    manager = get_order_manager()
-    order = await manager.place_order(
-        symbol=payload.symbol,
-        order_type=payload.order_type,
-        quantity=payload.quantity,
-        price=payload.price,
-        current_price=current_price,
-    )
+    # Keep strict symbol checks for paper mode because prices come from local feed.
+    if broker_name == "paper":
+        current_price = get_current_price(payload.symbol)
+        if current_price == 0:
+            raise HTTPException(400, f"Unknown symbol: {payload.symbol}")
+
+    try:
+        order = await broker.place_order(
+            symbol=payload.symbol,
+            order_type=payload.order_type,
+            quantity=payload.quantity,
+            price=payload.price,
+        )
+    except NotImplementedError as exc:
+        raise HTTPException(501, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(400, str(exc)) from exc
 
     # Persist to SQLite for history
     db_order = Order(

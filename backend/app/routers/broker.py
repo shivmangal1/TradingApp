@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import BrokerConfig
 from ..config import get_settings
+from ..broker.factory import get_zerodha_adapter
 
 router = APIRouter(prefix="/api/broker", tags=["broker"])
 
@@ -69,3 +70,52 @@ def save_broker_config(payload: BrokerConfigIn, db: Session = Depends(get_db)):
         broker_name=config.broker_name,
         client_id=payload.client_id,
     )
+
+
+@router.get("/zerodha/login-url")
+async def zerodha_login_url(db: Session = Depends(get_db)):
+    settings = get_settings()
+    if not settings.kite_api_key or not settings.kite_api_secret:
+        raise HTTPException(400, "Set KITE_API_KEY and KITE_API_SECRET in backend .env")
+
+    adapter = get_zerodha_adapter()
+    await adapter.connect(settings.kite_api_key, settings.kite_api_secret)
+    return {"login_url": adapter.get_login_url(settings.kite_redirect_uri)}
+
+
+@router.get("/zerodha/auth")
+async def zerodha_auth(request_token: str, db: Session = Depends(get_db)):
+    settings = get_settings()
+    if not settings.kite_api_key or not settings.kite_api_secret:
+        raise HTTPException(400, "Set KITE_API_KEY and KITE_API_SECRET in backend .env")
+
+    adapter = get_zerodha_adapter()
+    await adapter.connect(settings.kite_api_key, settings.kite_api_secret)
+    session = await adapter.authenticate(request_token)
+
+    return {
+        "status": "authenticated",
+        "access_token_set": bool(session.get("access_token")),
+        "user_name": session.get("user_name"),
+        "user_id": session.get("user_id"),
+    }
+
+
+@router.get("/zerodha/status")
+def zerodha_status():
+    adapter = get_zerodha_adapter()
+    return {"logged_in": adapter.is_connected()}
+
+
+@router.get("/zerodha/holdings")
+async def zerodha_holdings(db: Session = Depends(get_db)):
+    settings = get_settings()
+    if not settings.kite_api_key or not settings.kite_api_secret:
+        raise HTTPException(400, "Set KITE_API_KEY and KITE_API_SECRET in backend .env")
+
+    adapter = get_zerodha_adapter()
+    await adapter.connect(settings.kite_api_key, settings.kite_api_secret)
+    if not adapter.is_connected():
+        raise HTTPException(401, "Not authenticated with Zerodha. Use /api/broker/zerodha/auth first.")
+
+    return await adapter.get_holdings()

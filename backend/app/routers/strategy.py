@@ -9,14 +9,15 @@ from ..models import StrategyConfig
 from ..engine.strategy import SMAStrategy
 from ..engine.event_bus import get_event_bus
 from ..engine.market_data import SYMBOLS
-from ..broker.paper import PaperTradingAdapter
+from ..broker.base import BrokerAdapter
+from ..broker.factory import get_configured_broker
 
 router = APIRouter(prefix="/api/strategy", tags=["strategy"])
 
 # Active strategy instance held in memory
 _active_strategy: Optional[SMAStrategy] = None
 _strategy_task: Optional[asyncio.Task] = None
-_broker = PaperTradingAdapter()
+_active_broker: Optional[BrokerAdapter] = None
 
 
 class StrategyConfigIn(BaseModel):
@@ -32,17 +33,16 @@ class StrategyConfigOut(StrategyConfigIn):
     is_active: bool
 
 
-async def _run_strategy(strategy: SMAStrategy):
+async def _run_strategy(strategy: SMAStrategy, broker: BrokerAdapter):
     """Subscribe to tick events and forward signals to the broker."""
     bus = get_event_bus()
-    await _broker.connect()
 
     async def on_tick(tick: dict):
         if tick.get("symbol") != strategy.symbol:
             return
         signal = strategy.on_tick(tick["price"])
         if signal:
-            await _broker.place_order(
+            await broker.place_order(
                 symbol=strategy.symbol,
                 order_type=signal,
                 quantity=strategy.quantity,
@@ -101,7 +101,7 @@ def save_strategy_config(payload: StrategyConfigIn, db: Session = Depends(get_db
 
 @router.post("/start")
 async def start_strategy(db: Session = Depends(get_db)):
-    global _active_strategy, _strategy_task
+    global _active_strategy, _strategy_task, _active_broker
 
     config = db.query(StrategyConfig).order_by(StrategyConfig.id.desc()).first()
     if not config:
@@ -116,13 +116,24 @@ async def start_strategy(db: Session = Depends(get_db)):
         slow_window=config.slow_window,
         quantity=config.quantity,
     )
+    try:
+        broker_name, broker = await get_configured_broker(db)
+    except NotImplementedError as exc:
+        raise HTTPException(501, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+    if broker_name == "dhan":
+        raise HTTPException(501, "Dhan adapter is not implemented yet")
+
+    _active_broker = broker
     _active_strategy.start()
-    _strategy_task = asyncio.create_task(_run_strategy(_active_strategy))
+    _strategy_task = asyncio.create_task(_run_strategy(_active_strategy, broker))
 
     config.is_active = True
     db.commit()
 
-    return {"status": "started", "symbol": config.symbol}
+    return {"status": "started", "symbol": config.symbol, "broker": broker_name}
 
 
 @router.post("/stop")

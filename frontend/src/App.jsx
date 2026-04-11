@@ -6,6 +6,7 @@ import StrategyConfig from './pages/StrategyConfig'
 import Indicators from './pages/Indicators'
 import Orders from './pages/Orders'
 import OrderRecords from './pages/OrderRecords'
+import Holdings from './pages/Holdings'
 import { useWebSocket } from './hooks/useWebSocket'
 
 // Derive WS URL from the current page origin so it works in any environment.
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="strategy" element={<StrategyConfig />} />
           <Route path="indicators" element={<Indicators ws={ws} />} />
           <Route path="orders" element={<Orders ws={ws} />} />
+          <Route path="holdings" element={<Holdings ws={ws} />} />
           <Route path="order-records" element={<OrderRecords ws={ws} />} />
         </Route>
       </Routes>

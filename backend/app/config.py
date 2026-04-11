@@ -12,6 +12,12 @@ class Settings(BaseSettings):
     # In production replace with proper KMS / vault integration.
     obfuscation_key: str = "tradingapp-demo-key"
 
+    # Zerodha (Kite) credentials and callback config.
+    # These are optional unless broker_name is set to "zerodha".
+    kite_api_key: str = ""
+    kite_api_secret: str = ""
+    kite_redirect_uri: str = "http://localhost:8000/api/broker/zerodha/auth"
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
 

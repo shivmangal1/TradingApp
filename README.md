@@ -144,3 +144,6 @@ pytest tests/ -v
 - **Add a new broker**: Implement `BrokerAdapter` in `backend/app/broker/` and register it in the UI dropdown
 - **Add a new strategy**: Extend `Strategy` in `backend/app/engine/strategy.py`
 - **Real Dhan integration**: Fill in `DhanAdapter` in `backend/app/broker/dhan.py` using the [Dhan API](https://dhanhq.co/docs/v2/)
+
+## http://localhost:8000/docs
+## http://localhost:8000/health

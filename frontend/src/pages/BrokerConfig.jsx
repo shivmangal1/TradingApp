@@ -84,6 +84,7 @@ export default function BrokerConfig() {
               onChange={(e) => setBrokerName(e.target.value)}
             >
               <option value="paper">Paper Trading (Simulated)</option>
+              <option value="zerodha">Zerodha (Kite)</option>
               <option value="dhan">Dhan</option>
             </select>
           </div>
