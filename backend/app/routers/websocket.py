@@ -33,8 +33,9 @@ async def websocket_endpoint(websocket: WebSocket):
     _clients.add(websocket)
     try:
         while True:
-            # Keep connection alive; client can send pings
-            data = await websocket.receive_text()
+            # Keep connection alive. Only ping/keepalive messages are expected
+            # from the client; actual data flows server → client via broadcasts.
+            await websocket.receive_text()
     except WebSocketDisconnect:
         pass
     finally:

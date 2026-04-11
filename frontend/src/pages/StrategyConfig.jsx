@@ -54,6 +54,11 @@ export default function StrategyConfig() {
     e.preventDefault()
     setLoading('save')
     setMsg(null)
+    if (Number(config.fast_window) >= Number(config.slow_window)) {
+      setMsg({ type: 'error', text: 'Fast window must be less than slow window.' })
+      setLoading('')
+      return
+    }
     try {
       await api.saveStrategyConfig(config)
       setMsg({ type: 'success', text: 'Strategy config saved!' })

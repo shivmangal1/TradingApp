@@ -16,6 +16,7 @@ class BrokerAdapter(ABC):
         order_type: str,
         quantity: int,
         price: Optional[float] = None,
+        strategy: Optional[str] = None,
     ) -> dict:
         """Place an order. Returns order dict."""
 
