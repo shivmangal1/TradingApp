@@ -5,23 +5,23 @@ const card = {
   background: '#ffffff',
   borderRadius: '10px',
   padding: '24px 28px',
-  border: '1px solid #e5e7eb',
+  border: '1px solid #dbe6f4',
 }
 
 const inputStyle = {
   width: '100%',
   padding: '9px 13px',
   borderRadius: '6px',
-  border: '1px solid #d1d5db',
+  border: '1px solid #d1dff2',
   background: '#ffffff',
-  color: '#111827',
+  color: '#173261',
   fontSize: '0.875rem',
   marginTop: 5,
 }
 
 const labelStyle = {
   display: 'block',
-  color: '#4b5563',
+  color: '#4d6692',
   fontSize: '0.78rem',
   letterSpacing: '0.04em',
 }
@@ -32,8 +32,8 @@ const badge = (type) => ({
   borderRadius: '12px',
   fontSize: '0.75rem',
   fontWeight: 600,
-  background: type === 'BUY' ? 'rgba(0,200,100,0.15)' : 'rgba(233,69,96,0.15)',
-  color: type === 'BUY' ? '#00c864' : '#e94560',
+  background: type === 'BUY' ? 'rgba(5,150,105,0.12)' : 'rgba(220,38,38,0.1)',
+  color: type === 'BUY' ? '#059669' : '#dc2626',
 })
 
 export default function Orders({ ws }) {
@@ -82,11 +82,11 @@ export default function Orders({ ws }) {
 
   return (
     <div>
-      <h1 style={{ color: '#111827', fontSize: '1.5rem', marginBottom: 24 }}>Orders</h1>
+      <h1 style={{ color: '#173261', fontSize: '1.5rem', marginBottom: 24 }}>Orders</h1>
 
       {/* Place order form */}
       <div style={{ ...card, maxWidth: 500, marginBottom: 28 }}>
-        <h2 style={{ color: '#e94560', fontSize: '0.85rem', letterSpacing: '0.06em', marginBottom: 18 }}>
+        <h2 style={{ color: '#2d63d6', fontSize: '0.85rem', letterSpacing: '0.06em', marginBottom: 18 }}>
           PLACE PAPER ORDER
         </h2>
         <form onSubmit={handleSubmit}>
@@ -122,8 +122,8 @@ export default function Orders({ ws }) {
                 padding: '9px 13px',
                 borderRadius: 6,
                 marginBottom: 14,
-                background: msg.type === 'success' ? 'rgba(0,200,100,0.1)' : 'rgba(233,69,96,0.1)',
-                color: msg.type === 'success' ? '#00c864' : '#e94560',
+                background: msg.type === 'success' ? 'rgba(5,150,105,0.12)' : 'rgba(220,38,38,0.1)',
+                color: msg.type === 'success' ? '#059669' : '#dc2626',
                 fontSize: '0.83rem',
               }}
             >
@@ -134,7 +134,7 @@ export default function Orders({ ws }) {
           <button
             type="submit"
             disabled={loading}
-            style={{ padding: '10px 24px', borderRadius: 6, border: 'none', background: '#e94560', color: '#fff', fontWeight: 600, cursor: 'pointer', opacity: loading ? 0.6 : 1 }}
+            style={{ padding: '10px 24px', borderRadius: 6, border: 'none', background: '#2d63d6', color: '#fff', fontWeight: 600, cursor: 'pointer', opacity: loading ? 0.6 : 1 }}
           >
             {loading ? 'Placing...' : 'Place Order'}
           </button>
@@ -144,13 +144,13 @@ export default function Orders({ ws }) {
       {/* Orders table */}
       <div style={card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h2 style={{ color: '#e94560', fontSize: '0.85rem', letterSpacing: '0.06em' }}>OPEN ORDERS</h2>
-          <button onClick={loadOrders} style={{ padding: '5px 14px', borderRadius: 5, border: '1px solid #d1d5db', background: 'transparent', color: '#4b5563', cursor: 'pointer', fontSize: '0.78rem' }}>
+          <h2 style={{ color: '#2d63d6', fontSize: '0.85rem', letterSpacing: '0.06em' }}>OPEN ORDERS</h2>
+          <button onClick={loadOrders} style={{ padding: '5px 14px', borderRadius: 5, border: '1px solid #d1dff2', background: 'transparent', color: '#4d6692', cursor: 'pointer', fontSize: '0.78rem' }}>
             Refresh
           </button>
         </div>
         {orders.length === 0 ? (
-          <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>No orders yet.</p>
+          <p style={{ color: '#5b739d', fontSize: '0.875rem' }}>No orders yet.</p>
         ) : (
           <table>
             <thead>
@@ -168,12 +168,12 @@ export default function Orders({ ws }) {
               {orders.map((o) => (
                 <tr key={o.id}>
                   <td>#{o.id}</td>
-                  <td style={{ color: '#111827', fontWeight: 500 }}>{o.symbol}</td>
+                  <td style={{ color: '#173261', fontWeight: 500 }}>{o.symbol}</td>
                   <td><span style={badge(o.order_type)}>{o.order_type}</span></td>
                   <td>{o.quantity}</td>
                   <td>₹{o.fill_price?.toFixed(2) ?? '—'}</td>
-                  <td style={{ color: '#00c864' }}>{o.status}</td>
-                  <td style={{ color: '#6b7280' }}>{o.strategy ?? 'Manual'}</td>
+                  <td style={{ color: '#059669' }}>{o.status}</td>
+                  <td style={{ color: '#5b739d' }}>{o.strategy ?? 'Manual'}</td>
                 </tr>
               ))}
             </tbody>

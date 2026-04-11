@@ -5,7 +5,7 @@ const card = {
   background: '#ffffff',
   borderRadius: '10px',
   padding: '28px 32px',
-  border: '1px solid #e5e7eb',
+  border: '1px solid #dbe6f4',
   maxWidth: '540px',
 }
 
@@ -13,16 +13,16 @@ const inputStyle = {
   width: '100%',
   padding: '10px 14px',
   borderRadius: '6px',
-  border: '1px solid #d1d5db',
+  border: '1px solid #d1dff2',
   background: '#ffffff',
-  color: '#111827',
+  color: '#173261',
   fontSize: '0.875rem',
   marginTop: 6,
 }
 
 const labelStyle = {
   display: 'block',
-  color: '#4b5563',
+  color: '#4d6692',
   fontSize: '0.8rem',
   marginBottom: 4,
   letterSpacing: '0.04em',
@@ -33,7 +33,7 @@ const btnStyle = {
   padding: '11px 28px',
   borderRadius: '6px',
   border: 'none',
-  background: '#e94560',
+  background: '#2d63d6',
   color: '#fff',
   fontWeight: 600,
   fontSize: '0.9rem',
@@ -73,7 +73,7 @@ export default function BrokerConfig() {
 
   return (
     <div>
-      <h1 style={{ color: '#111827', fontSize: '1.5rem', marginBottom: 24 }}>Broker Config</h1>
+      <h1 style={{ color: '#173261', fontSize: '1.5rem', marginBottom: 24 }}>Broker Config</h1>
       <div style={card}>
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: 18 }}>
@@ -109,7 +109,7 @@ export default function BrokerConfig() {
                   onChange={(e) => setApiKey(e.target.value)}
                   placeholder="Enter API key (stored obfuscated)"
                 />
-                <div style={{ color: '#6b7280', fontSize: '0.72rem', marginTop: 6 }}>
+                <div style={{ color: '#5b739d', fontSize: '0.72rem', marginTop: 6 }}>
                   ⚠️ Demo: credentials stored with base64 obfuscation only. Use a secrets manager in production.
                 </div>
               </div>
@@ -122,8 +122,8 @@ export default function BrokerConfig() {
                 padding: '10px 14px',
                 borderRadius: 6,
                 marginBottom: 16,
-                background: msg.type === 'success' ? 'rgba(0,200,100,0.1)' : 'rgba(233,69,96,0.1)',
-                color: msg.type === 'success' ? '#00c864' : '#e94560',
+                background: msg.type === 'success' ? 'rgba(5,150,105,0.12)' : 'rgba(220,38,38,0.1)',
+                color: msg.type === 'success' ? '#059669' : '#dc2626',
                 fontSize: '0.85rem',
               }}
             >

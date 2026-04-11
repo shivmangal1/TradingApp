@@ -4,10 +4,20 @@
   box-sizing: border-box;
 }
 
+:root {
+  --brand-primary: #2d63d6;
+  --brand-primary-dark: #173261;
+  --brand-surface: #ffffff;
+  --brand-page: #f5f8fd;
+  --brand-border: #dbe6f4;
+  --brand-text: #1e3a68;
+  --brand-muted: #5b739d;
+}
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #ffffff;
-  color: #1f2937;
+  font-family: Manrope, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--brand-page);
+  color: var(--brand-text);
   height: 100vh;
   overflow: hidden;
 }
@@ -26,12 +36,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #c8d8f0;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e94560;
+  background: #2d63d6;
 }
 
 input, select, button {
@@ -46,11 +56,11 @@ table {
 th, td {
   padding: 10px 14px;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #dbe6f4;
 }
 
 th {
-  color: #e94560;
+  color: var(--brand-primary-dark);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;

@@ -5,7 +5,7 @@ const card = {
   background: '#ffffff',
   borderRadius: '10px',
   padding: '28px 32px',
-  border: '1px solid #e5e7eb',
+  border: '1px solid #dbe6f4',
   maxWidth: '540px',
 }
 
@@ -13,16 +13,16 @@ const inputStyle = {
   width: '100%',
   padding: '10px 14px',
   borderRadius: '6px',
-  border: '1px solid #d1d5db',
+  border: '1px solid #d1dff2',
   background: '#ffffff',
-  color: '#111827',
+  color: '#173261',
   fontSize: '0.875rem',
   marginTop: 6,
 }
 
 const labelStyle = {
   display: 'block',
-  color: '#4b5563',
+  color: '#4d6692',
   fontSize: '0.8rem',
   marginBottom: 4,
 }
@@ -101,7 +101,7 @@ export default function StrategyConfig() {
 
   return (
     <div>
-      <h1 style={{ color: '#111827', fontSize: '1.5rem', marginBottom: 24 }}>Strategy Config</h1>
+      <h1 style={{ color: '#173261', fontSize: '1.5rem', marginBottom: 24 }}>Strategy Config</h1>
       <div style={card}>
         {/* Status banner */}
         {status && (
@@ -110,8 +110,8 @@ export default function StrategyConfig() {
               padding: '10px 14px',
               borderRadius: 6,
               marginBottom: 20,
-              background: status.running ? 'rgba(0,200,100,0.1)' : 'rgba(255,170,0,0.08)',
-              color: status.running ? '#00c864' : '#ffaa00',
+              background: status.running ? 'rgba(5,150,105,0.12)' : 'rgba(245,158,11,0.14)',
+              color: status.running ? '#059669' : '#b45309',
               fontSize: '0.85rem',
               display: 'flex',
               alignItems: 'center',
@@ -120,7 +120,7 @@ export default function StrategyConfig() {
           >
             <span>{status.running ? '● RUNNING' : '○ STOPPED'}</span>
             {status.running && (
-              <span style={{ color: '#6b7280' }}>
+              <span style={{ color: '#5b739d' }}>
                 — {status.symbol} | Fast SMA: {status.fast_sma?.toFixed(2) ?? '—'} | Slow SMA: {status.slow_sma?.toFixed(2) ?? '—'}
               </span>
             )}
@@ -163,8 +163,8 @@ export default function StrategyConfig() {
                 padding: '10px 14px',
                 borderRadius: 6,
                 marginBottom: 16,
-                background: msg.type === 'success' ? 'rgba(0,200,100,0.1)' : 'rgba(233,69,96,0.1)',
-                color: msg.type === 'success' ? '#00c864' : '#e94560',
+                background: msg.type === 'success' ? 'rgba(5,150,105,0.12)' : 'rgba(220,38,38,0.1)',
+                color: msg.type === 'success' ? '#059669' : '#dc2626',
                 fontSize: '0.85rem',
               }}
             >
@@ -176,7 +176,7 @@ export default function StrategyConfig() {
             <button
               type="submit"
               disabled={!!loading}
-              style={{ padding: '10px 22px', borderRadius: 6, border: '1px solid #d1d5db', background: '#ffffff', color: '#111827', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '10px 22px', borderRadius: 6, border: '1px solid #2d63d6', background: '#2d63d6', color: '#ffffff', fontWeight: 600, cursor: 'pointer' }}
             >
               {loading === 'save' ? 'Saving...' : 'Save Config'}
             </button>
@@ -184,7 +184,7 @@ export default function StrategyConfig() {
               type="button"
               onClick={handleStart}
               disabled={!!loading || status?.running}
-              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#00c864', color: '#0d0d1a', fontWeight: 600, cursor: 'pointer', opacity: (loading || status?.running) ? 0.5 : 1 }}
+              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#059669', color: '#ffffff', fontWeight: 600, cursor: 'pointer', opacity: (loading || status?.running) ? 0.5 : 1 }}
             >
               {loading === 'start' ? 'Starting...' : '▶ Start'}
             </button>
@@ -192,7 +192,7 @@ export default function StrategyConfig() {
               type="button"
               onClick={handleStop}
               disabled={!!loading || !status?.running}
-              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#e94560', color: '#fff', fontWeight: 600, cursor: 'pointer', opacity: (loading || !status?.running) ? 0.5 : 1 }}
+              style={{ padding: '10px 22px', borderRadius: 6, border: 'none', background: '#dc2626', color: '#fff', fontWeight: 600, cursor: 'pointer', opacity: (loading || !status?.running) ? 0.5 : 1 }}
             >
               {loading === 'stop' ? 'Stopping...' : '■ Stop'}
             </button>
