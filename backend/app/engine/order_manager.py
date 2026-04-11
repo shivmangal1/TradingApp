@@ -1,15 +1,18 @@
 import asyncio
+import threading
 from datetime import datetime, timezone
 from typing import Optional
 from .event_bus import get_event_bus
 
 _order_id_counter = 0
+_order_id_lock = threading.Lock()
 
 
 def _next_order_id() -> int:
     global _order_id_counter
-    _order_id_counter += 1
-    return _order_id_counter
+    with _order_id_lock:
+        _order_id_counter += 1
+        return _order_id_counter
 
 
 class PaperOrderManager:

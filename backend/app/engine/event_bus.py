@@ -2,8 +2,6 @@ import asyncio
 from collections import defaultdict
 from typing import Callable, Awaitable
 
-_subscribers: dict[str, list[Callable]] = defaultdict(list)
-
 
 class EventBus:
     def __init__(self):

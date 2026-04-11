@@ -8,8 +8,14 @@ import Orders from './pages/Orders'
 import OrderRecords from './pages/OrderRecords'
 import { useWebSocket } from './hooks/useWebSocket'
 
+// Derive WS URL from the current page origin so it works in any environment.
+// In development Vite proxies /ws → ws://localhost:8000/ws automatically.
+const WS_URL =
+  import.meta.env.VITE_WS_URL ||
+  `ws://${window.location.host}/ws`
+
 export default function App() {
-  const ws = useWebSocket('ws://localhost:8000/ws')
+  const ws = useWebSocket(WS_URL)
 
   return (
     <BrowserRouter>

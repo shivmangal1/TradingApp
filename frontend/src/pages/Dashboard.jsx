@@ -30,11 +30,6 @@ export default function Dashboard({ ws }) {
 
   const SYMBOLS = ['RELIANCE', 'TCS', 'INFY']
 
-  const priceDelta = (symbol) => {
-    // Compute naive % change from first observed vs latest (tracked externally would be better)
-    return null
-  }
-
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
