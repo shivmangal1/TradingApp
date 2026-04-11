@@ -26,7 +26,7 @@ const styles = {
   },
   logoText: {
     color: '#173261',
-    fontSize: '1.25rem',
+    fontSize: '1.75rem',
     fontWeight: 700,
     letterSpacing: '0.05em',
   },
@@ -66,7 +66,7 @@ export default function Sidebar() {
   return (
     <aside style={styles.sidebar}>
       <div style={styles.logo}>
-        <div style={styles.logoText}>⚡ TradingApp</div>
+        <div style={styles.logoText}>⚡ Trishul</div>
         <div style={styles.logoSub}>REALTIME ALGO TRADING</div>
       </div>
       <nav style={styles.nav}>
